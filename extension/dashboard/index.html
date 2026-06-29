@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - CZM Chrome</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../content/sidebar.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+  <div id="sidebar-container"></div>
+  <div class="dashboard-layout">
+    <!-- Main Central Area -->
+    <main class="main-content">
+      <section class="search-widget-top">
+        <form action="https://www.google.com/search" method="GET" class="search-form" style="position: relative; display: flex; align-items: center;">
+          <input type="text" name="q" placeholder="Pesquisar no Google..." class="search-input" autofocus autocomplete="off" style="padding-right: 40px;">
+          <button type="button" class="ai-toggle-btn" id="dash-ai-btn" title="Alternar Respostas por IA" style="position: absolute; right: 75px; background: none; border: none; font-size: 1.2rem; cursor: pointer; opacity: 0.5; transition: 0.2s;">✨</button>
+          <button type="submit" class="search-btn">🔍</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Lateral Sidebar Area (Right) -->
+    <aside class="side-panel">
+      <header class="widget">
+        <div class="logo">CZM CHROME</div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px;">
+          <div class="clock" id="clock">00:00</div>
+          <div id="weather" style="font-size: 0.85rem; color: #aebac1; opacity: 0.8;"></div>
+        </div>
+      </header>
+
+      <!-- System Monitor Widget -->
+      <section class="widget system-monitor">
+        <h2>System Control</h2>
+        <div class="stats">
+          <div class="stat-box">
+            <span class="label">CPU</span>
+            <span class="value" id="cpu-val">--%</span>
+            <div class="bar-container"><div class="bar" id="cpu-bar"></div></div>
+          </div>
+          <div class="stat-box">
+            <span class="label">RAM</span>
+            <span class="value" id="ram-val">--%</span>
+            <div class="bar-container"><div class="bar" id="ram-bar"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Shortcuts Widget -->
+      <section class="widget shortcuts" id="widget-shortcuts">
+        <div class="widget-header">
+          <h2>Quick Links</h2>
+          <button id="edit-links-btn" class="icon-btn" title="Edit Links" style="background: none; border: none; color: var(--text-secondary); cursor: pointer;">✏️</button>
+        </div>
+        <div class="sd-grid" id="sd-grid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- GX Corner Clone Widget (News/Games) -->
+      <section class="widget gx-corner">
+        <h2>GX Corner</h2>
+        <div class="game-cards">
+          <div class="game-card">Free Game: Mystery Title</div>
+          <div class="game-card">Deal: 50% Off Cyberpunk</div>
+          <div class="game-card">News: New GPU Announced</div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Settings button now handled in JS -->
+  <script src="../shared/db.js"></script>
+  <script src="../content/sidebar.js"></script>
+  <script src="../newtab/canvas-bg.js"></script>
+  <script src="audio.js"></script>
+  <script src="script.js"></script>
+  <script src="../content/sounds.js"></script>
+</body>
+</html>

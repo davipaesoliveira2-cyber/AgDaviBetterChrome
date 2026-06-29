@@ -1,0 +1,87 @@
+{
+  "manifest_version": 3,
+  "name": "CZM Chrome",
+  "version": "1.0",
+  "description": "Uma experiência de navegação super customizável inspirada em navegadores gamer e power-users.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "tabs",
+    "alarms",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "webRequest",
+    "history",
+    "system.cpu",
+    "system.memory"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      },
+      {
+        "id": "ruleset_adblock",
+        "enabled": true,
+        "path": "rules_adblock.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab/index.html"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/index.html"
+  },
+  "action": {
+    "default_title": "CZM Chrome Settings"
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["content/sidebar.css"],
+      "js": [
+        "content/sounds.js",
+        "content/sidebar.js"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://web.whatsapp.com/*", 
+        "https://discord.com/*", 
+        "https://www.twitch.tv/*",
+        "https://open.spotify.com/*",
+        "https://music.youtube.com/*",
+        "https://soundcloud.com/*",
+        "https://music.apple.com/*"
+      ],
+      "css": ["content/webapp-tweaks.css"],
+      "js": ["content/webapp-tweaks.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "music/index.html",
+        "music/script.js",
+        "performance/index.html",
+        "performance/styles.css",
+        "performance/script.js",
+        "history/index.html",
+        "history/styles.css",
+        "history/script.js"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

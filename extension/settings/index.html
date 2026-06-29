@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CZM Chrome Settings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../content/sidebar.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="settings-page">
+    <header class="settings-header">
+      <h1>⚙️ CZM Chrome Settings</h1>
+      <p class="subtitle">Personalize sua experiência de navegação</p>
+    </header>
+
+    <div class="settings-grid">
+
+      <!-- Appearance Section -->
+      <section class="settings-card" id="appearance-card">
+        <div class="card-header">
+          <span class="card-icon">🎨</span>
+          <h2>Aparência</h2>
+        </div>
+        <div class="card-body">
+          <div class="setting-row">
+            <label>Cor de Destaque Geral</label>
+            <div class="color-picker-row">
+              <input type="color" id="accent-color-picker" value="#ff0055" class="custom-color-input">
+              <button id="reset-accent-color" class="btn-secondary"
+                style="padding: 4px 8px; font-size: 0.8rem;">Reset</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label>Cor da Barra Lateral</label>
+            <div class="color-picker-row">
+              <input type="color" id="sidebar-color-picker" value="#1a1d24" class="custom-color-input">
+              <button id="reset-sidebar-color" class="btn-secondary"
+                style="padding: 4px 8px; font-size: 0.8rem;">Reset</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label>Cor do Dashboard / Widgets</label>
+            <div class="color-picker-row">
+              <input type="color" id="widget-color-picker" value="#1a1d24" class="custom-color-input">
+              <button id="reset-widget-color" class="btn-secondary"
+                style="padding: 4px 8px; font-size: 0.8rem;">Reset</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label>Cor do Título</label>
+            <div class="color-picker-row">
+              <input type="color" id="logo-color-picker" value="#ff0055" class="custom-color-input">
+              <button id="reset-logo-color" class="btn-secondary"
+                style="padding: 4px 8px; font-size: 0.8rem;">Reset</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label>Wallpaper (Imagem ou Vídeo)</label>
+            <div class="wallpaper-controls">
+              <input type="file" id="wallpaper-upload" accept="image/*,video/mp4,video/webm" class="file-input">
+              <label for="wallpaper-upload" class="file-label">Escolher Arquivo</label>
+              <button id="clear-wallpaper" class="btn-secondary">Remover</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label>Wallpaper do YouTube</label>
+            <div class="wallpaper-controls">
+              <input type="text" id="youtube-url" placeholder="Cole o link do YouTube aqui..." class="text-input"
+                style="flex:1; padding: 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5); color: white;">
+              <button id="save-youtube" class="btn-secondary" style="margin-top: 0; padding: 8px 12px;">Salvar</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label>Ajuste do Wallpaper</label>
+            <select id="wallpaper-fit" class="select-input">
+              <option value="cover">Preencher (Cover)</option>
+              <option value="contain">Encaixar (Contain)</option>
+              <option value="fill">Esticar (Fill)</option>
+              <option value="none">Original (Center)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Typography Section -->
+      <section class="settings-card" id="typography-card">
+        <div class="card-header">
+          <span class="card-icon">A</span>
+          <h2>Tipografia</h2>
+        </div>
+        <div class="card-body">
+          <div class="setting-row" style="flex-direction: column; align-items: stretch; gap: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label>Fonte Principal (Interface)</label>
+              <select id="font-main-select" class="select-input" style="width: 200px;">
+                <option value="'Inter', sans-serif">Inter (Padrão)</option>
+                <option value="'Roboto', sans-serif">Roboto</option>
+                <option value="'Open Sans', sans-serif">Open Sans</option>
+                <option value="custom">Importar Link Externo...</option>
+              </select>
+            </div>
+            <div id="font-main-custom-group" style="display: none; gap: 10px;">
+              <input type="text" id="font-main-url" placeholder="Link da fonte (Google Fonts)" class="text-input"
+                style="flex: 1; padding: 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5); color: white;">
+              <input type="text" id="font-main-name" placeholder="Nome exato da fonte" class="text-input"
+                style="width: 150px; padding: 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5); color: white;">
+            </div>
+          </div>
+
+          <div class="setting-row" style="flex-direction: column; align-items: stretch; gap: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label>Fonte Destaque (Relógio/Logo)</label>
+              <select id="font-display-select" class="select-input" style="width: 200px;">
+                <option value="'Orbitron', sans-serif">Orbitron (Padrão)</option>
+                <option value="'Teko', sans-serif">Teko</option>
+                <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
+                <option value="custom">Importar Link Externo...</option>
+              </select>
+            </div>
+            <div id="font-display-custom-group" style="display: none; gap: 10px;">
+              <input type="text" id="font-display-url" placeholder="Link da fonte (Google Fonts)" class="text-input"
+                style="flex: 1; padding: 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5); color: white;">
+              <input type="text" id="font-display-name" placeholder="Nome exato da fonte" class="text-input"
+                style="width: 150px; padding: 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5); color: white;">
+            </div>
+          </div>
+          <button id="save-fonts" class="btn-primary" style="margin-top: 1rem;">Aplicar Fontes</button>
+        </div>
+      </section>
+
+      <!-- Layout Section -->
+      <section class="settings-card" id="layout-card">
+        <div class="card-header">
+          <span class="card-icon">📐</span>
+          <h2>Layout</h2>
+        </div>
+        <div class="card-body">
+          <div class="setting-row">
+            <label>Posição do Painel Lateral</label>
+            <select id="layout-sidebar-select" class="select-input" style="width: 150px;">
+              <option value="right">Direita (Padrão)</option>
+              <option value="left">Esquerda</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label>Posição da Pesquisa</label>
+            <select id="layout-search-select" class="select-input" style="width: 150px;">
+              <option value="top">Topo (Padrão)</option>
+              <option value="center">Centro</option>
+              <option value="bottom">Embaixo</option>
+            </select>
+          </div>
+          <div class="setting-row toggle-row">
+            <label>Ativar Respostas por IA na Pesquisa</label>
+            <label class="toggle"><input type="checkbox" id="ai-search-toggle" checked><span
+                class="slider"></span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Startup Section -->
+      <section class="settings-card" id="startup-card">
+        <div class="card-header">
+          <span class="card-icon">🚀</span>
+          <h2>Inicialização Automática</h2>
+        </div>
+        <div class="card-body">
+          <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.9rem;">
+            Adicione links que abrirão sozinhos quando o Chrome iniciar (junto com o Dashboard).
+          </p>
+          <div class="setting-row" style="flex-direction: column; align-items: stretch; gap: 10px;">
+            <div style="display: flex; gap: 10px;">
+              <input type="url" id="startup-url-input" placeholder="https://exemplo.com" class="text-input"
+                style="flex: 1; padding: 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5); color: white;">
+              <button id="add-startup-url" class="btn-primary" style="padding: 8px 16px;">Adicionar</button>
+            </div>
+
+            <!-- List of added URLs -->
+            <ul id="startup-url-list"
+              style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 200px; overflow-y: auto;">
+              <!-- Javascript will inject list items here -->
+            </ul>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Sidebar Section -->
+      <section class="settings-card" id="sidebar-card">
+        <div class="card-header">
+          <span class="card-icon">📌</span>
+          <h2>Barra Lateral</h2>
+        </div>
+        <div class="card-body">
+          <div class="setting-row toggle-row">
+            <label>YouTube</label>
+            <label class="toggle"><input type="checkbox" data-sidebar="youtube" checked><span
+                class="slider"></span></label>
+          </div>
+          <div class="setting-row toggle-row">
+            <label>WhatsApp</label>
+            <label class="toggle"><input type="checkbox" data-sidebar="whatsapp" checked><span
+                class="slider"></span></label>
+          </div>
+          <div class="setting-row toggle-row">
+            <label>Discord</label>
+            <label class="toggle"><input type="checkbox" data-sidebar="discord" checked><span
+                class="slider"></span></label>
+          </div>
+          <div class="setting-row toggle-row">
+            <label>Twitch</label>
+            <label class="toggle"><input type="checkbox" data-sidebar="twitch" checked><span
+                class="slider"></span></label>
+          </div>
+          <div class="setting-row toggle-row">
+            <label>Reprodução</label>
+            <label class="toggle"><input type="checkbox" data-sidebar="music" checked><span
+                class="slider"></span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ad Blocker Section -->
+      <section class="settings-card" id="adblocker-card">
+        <div class="card-header">
+          <span class="card-icon">🛡️</span>
+          <h2>Bloqueador de Anúncios</h2>
+        </div>
+        <div class="card-body">
+          <div class="setting-row toggle-row">
+            <label>Ativar Bloqueador</label>
+            <label class="toggle"><input type="checkbox" id="adblocker-toggle" checked><span
+                class="slider"></span></label>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Anúncios bloqueados</span>
+            <span class="stat-value" id="ads-blocked-count">0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab Suspender Section -->
+      <section class="settings-card" id="tabsuspender-card">
+        <div class="card-header">
+          <span class="card-icon">💤</span>
+          <h2>Suspensor de Abas</h2>
+        </div>
+        <div class="card-body">
+          <div class="setting-row toggle-row">
+            <label>Ativar Suspensor</label>
+            <label class="toggle"><input type="checkbox" id="suspender-toggle" checked><span
+                class="slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <label>Suspender abas inativas após</label>
+            <select id="suspender-timeout" class="select-input">
+              <option value="15">15 minutos</option>
+              <option value="30" selected>30 minutos</option>
+              <option value="60">1 hora</option>
+              <option value="120">2 horas</option>
+              <option value="0">Nunca</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Abas suspensas agora</span>
+            <span class="stat-value" id="tabs-suspended-count">0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audio Section -->
+      <section class="settings-card" id="audio-card">
+        <div class="card-header">
+          <span class="card-icon">🔊</span>
+          <h2>Áudio e Efeitos</h2>
+        </div>
+        <div class="card-body">
+          <div class="setting-row toggle-row">
+            <label>Música de Fundo (Ambiente)</label>
+            <label class="toggle"><input type="checkbox" id="bg-music-toggle" checked><span
+                class="slider"></span></label>
+          </div>
+          <div class="setting-row" style="margin-top: 5px;">
+            <label>Volume da Música</label>
+            <input type="range" id="bg-music-volume" min="0" max="1" step="0.01" value="0.5" style="width: 150px;">
+          </div>
+          <div class="setting-row" style="margin-top: 5px; font-size: 0.9rem;">
+            <label>Tema de Fundo</label>
+            <select id="bg-music-theme" class="select-input" style="max-width: 200px;">
+              <option value="none">Nenhum (Desativado)</option>
+              <option value="custom">Arquivo Importado...</option>
+            </select>
+          </div>
+          <div class="setting-row" style="margin-top: 5px; font-size: 0.9rem;">
+            <label>Importar Música (MP3/WAV)</label>
+            <input type="file" id="bg-music-upload" accept="audio/*" class="text-input" style="max-width: 200px;">
+          </div>
+
+          <div style="border-top: 1px solid rgba(255,255,255,0.1); margin: 15px 0;"></div>
+
+          <div class="setting-row toggle-row">
+            <label>Sons de Digitação</label>
+            <label class="toggle"><input type="checkbox" id="typing-sound-toggle" checked><span
+                class="slider"></span></label>
+          </div>
+          <div class="setting-row" style="margin-top: 5px; font-size: 0.9rem;">
+            <label>Tema de Teclado</label>
+            <select id="typing-sound-theme" class="select-input" style="max-width: 200px;">
+              <option value="soft">Brown Switch</option>
+              <option value="gx_classic">Subtle Pop</option>
+              <option value="gx_clicky">Sharp</option>
+              <option value="custom">Arquivo Importado...</option>
+            </select>
+          </div>
+          <div class="setting-row" style="margin-top: 5px; font-size: 0.9rem;">
+            <label>Importar Som de Digitação</label>
+            <input type="file" id="typing-sound-upload" accept="audio/*" class="text-input" style="max-width: 200px;">
+          </div>
+
+          <div class="setting-row toggle-row" style="margin-top: 15px;">
+            <label>Sons de Clique</label>
+            <label class="toggle"><input type="checkbox" id="click-sound-toggle" checked><span
+                class="slider"></span></label>
+          </div>
+          <div class="setting-row" style="margin-top: 5px; font-size: 0.9rem;">
+            <label>Tema de Clique</label>
+            <select id="click-sound-theme" class="select-input" style="max-width: 200px;">
+              <option value="wood">wood</option>
+              <option value="gx_modern">Bloop</option>
+              <option value="gx_heavy">Thud</option>
+              <option value="custom">Arquivo Importado...</option>
+            </select>
+          </div>
+          <div class="setting-row" style="margin-top: 5px; font-size: 0.9rem;">
+            <label>Importar Som de Clique</label>
+            <input type="file" id="click-sound-upload" accept="audio/*" class="text-input" style="max-width: 200px;">
+          </div>
+
+          <div class="setting-row" style="margin-top: 10px;">
+            <label>Volume dos Efeitos UI</label>
+            <input type="range" id="ui-sound-volume" min="0" max="1" step="0.01" value="0.6" style="width: 150px;">
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section class="settings-card about-card">
+        <div class="card-header">
+          <span class="card-icon">ℹ️</span>
+          <h2>Sobre</h2>
+        </div>
+        <div class="card-body">
+          <div class="about-info">
+            <p><strong>CZM Chrome</strong> v0.1</p>
+            <p class="muted">Uma experiência de navegação customizável inspirada em navegadores gamer como opera GX, mas
+              sem
+              a parte de roubo de dados.</p>
+            <p class="muted">Por Davi Paes.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden">Configuração salva!</div>
+
+  <script src="../shared/db.js"></script>
+  <script src="script.js"></script>
+  <script src="../content/sidebar.js"></script>
+  <script src="../content/sounds.js"></script>
+</body>
+
+</html>

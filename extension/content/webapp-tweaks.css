@@ -1,0 +1,129 @@
+/* ============================================
+   Nexus Browser - Web App Tweaks (CSS)
+   Forces narrow layouts for WhatsApp, Discord, etc.
+   ============================================ */
+
+/* Global reset for popup mode */
+html.nexus-popup-mode body {
+  min-width: 100vw !important;
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+}
+
+/* ============================================
+   WhatsApp Tweaks
+   ============================================ */
+
+/* Make the app container fluid */
+html.nexus-whatsapp body,
+html.nexus-whatsapp #app,
+html.nexus-whatsapp #app > div {
+  min-width: 0 !important;
+  overflow-x: hidden !important;
+}
+
+/* Hide webkit scrollbars that appear on Windows */
+html.nexus-whatsapp ::-webkit-scrollbar:horizontal {
+  display: none !important;
+}
+
+/* Use the JS injected class for the left pane */
+html.nexus-whatsapp .nexus-left-pane {
+  width: 100vw !important;
+  flex: 0 0 100vw !important;
+  max-width: 100vw !important;
+  transition: transform 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+  transform: translateX(0);
+}
+
+/* Use the dynamic #main for the right pane */
+html.nexus-whatsapp #main {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100vw !important;
+  height: 100% !important;
+  z-index: 1000;
+  background: #111b21;
+  transition: transform 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+  transform: translateX(100%);
+}
+
+/* When chat is open, slide left pane out, and main pane in */
+html.nexus-whatsapp body.nexus-chat-open .nexus-left-pane {
+  transform: translateX(-30%);
+}
+
+html.nexus-whatsapp body.nexus-chat-open #main {
+  transform: translateX(0);
+}
+
+/* Floating Back Button Styles */
+#nexus-wa-floating-back {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  width: 44px;
+  height: 44px;
+  background: #202c33;
+  color: #aebac1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  transition: all 0.2s;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-20px);
+}
+
+#nexus-wa-floating-back:hover {
+  background: #2a3942;
+  color: #00a884;
+}
+
+html.nexus-whatsapp body.nexus-chat-open #nexus-wa-floating-back {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+  transition-delay: 0.1s; 
+}
+
+/* Fix back button styling */
+#nexus-wa-back {
+  color: #aebac1;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+}
+#nexus-wa-back:hover {
+  color: #00a884;
+}
+
+/* ============================================
+   Music Player Tweak
+   ============================================ */
+#nexus-music-back {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  width: 44px;
+  height: 44px;
+  background: var(--accent-color, #ff0055);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  transition: transform 0.2s, background 0.2s;
+}
+
+#nexus-music-back:hover {
+  transform: scale(1.1);
+}

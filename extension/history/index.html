@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histórico</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="panel-container">
+    <header>
+      <h1>HISTÓRICO</h1>
+      <p class="subtitle">Sua navegação recente</p>
+    </header>
+
+    <div class="search-box">
+      <input type="text" id="history-search" placeholder="Buscar no histórico...">
+    </div>
+
+    <div class="history-list" id="history-list">
+      <!-- Loaded dynamically -->
+      <div class="loading">Carregando...</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

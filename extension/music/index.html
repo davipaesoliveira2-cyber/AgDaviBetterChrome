@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>CZM Chrome Music</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: rgba(22, 27, 34, 0.7);
+      --text: #c9d1d9;
+      --accent: #ff0055;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 20px;
+      height: 100vh;
+      box-sizing: border-box;
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      width: 100%;
+      max-width: 400px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .card img {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 12px;
+      border-radius: 50%;
+    }
+    .card span {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>CZM CHROME MUSIC</h1>
+    <div class="grid">
+      <a href="https://open.spotify.com" class="card">
+        <img src="https://www.google.com/s2/favicons?domain=open.spotify.com&sz=128" alt="Spotify">
+        <span>Spotify</span>
+      </a>
+      <a href="https://music.youtube.com" class="card">
+        <img src="https://www.google.com/s2/favicons?domain=music.youtube.com&sz=128" alt="YT Music">
+        <span>YT Music</span>
+      </a>
+      <a href="https://music.apple.com" class="card">
+        <img src="https://www.google.com/s2/favicons?domain=music.apple.com&sz=128" alt="Apple Music">
+        <span>Apple Music</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

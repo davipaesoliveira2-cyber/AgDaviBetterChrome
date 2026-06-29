@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performance</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="panel-container">
+    <header>
+      <h1>PERFORMANCE</h1>
+      <p class="subtitle">Monitoramento e Otimização</p>
+    </header>
+
+    <div class="monitor-card cpu-card">
+      <div class="card-header">
+        <span class="icon">⚙️</span>
+        <h2>Uso de CPU</h2>
+        <span class="value" id="cpu-val">--%</span>
+      </div>
+      <div class="bar-bg">
+        <div class="bar-fill" id="cpu-fill"></div>
+      </div>
+    </div>
+
+    <div class="monitor-card ram-card">
+      <div class="card-header">
+        <span class="icon">💾</span>
+        <h2>Uso de RAM</h2>
+        <span class="value" id="ram-val">--%</span>
+      </div>
+      <div class="bar-bg">
+        <div class="bar-fill" id="ram-fill"></div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <h2>Liberar Memória</h2>
+      <p>Congela todas as guias em segundo plano, liberando memória RAM e processamento sem fechar as abas.</p>
+      <button id="clean-ram-btn" class="btn-primary">
+        <span class="icon">🧹</span> Limpar RAM Agora
+      </button>
+      <p id="clean-status" class="status-msg"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

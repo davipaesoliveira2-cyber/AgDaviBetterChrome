@@ -1,0 +1,225 @@
+/* ============================================
+   Nexus Browser - Global Sidebar
+   Injected into every page via Content Script
+   ============================================ */
+
+:root {
+  --nexus-sidebar-width: 48px;
+  --nexus-sidebar-bg: #0f1115;
+  --nexus-sidebar-border: rgba(255, 255, 255, 0.06);
+  --nexus-accent: #ff0055;
+  --nexus-icon-color: #6b7080;
+  --nexus-icon-hover: #ffffff;
+  --nexus-panel-width: 350px;
+}
+
+/* Push the entire page to the right and adjust width to prevent overflow */
+html.nexus-sidebar-active {
+  margin-left: var(--nexus-sidebar-width) !important;
+  width: calc(100% - var(--nexus-sidebar-width)) !important;
+  box-sizing: border-box !important;
+}
+
+/* Site-Specific Fixes for Fixed Headers (YouTube) */
+html.nexus-sidebar-active ytd-masthead {
+  width: calc(100% - var(--nexus-sidebar-width)) !important;
+  left: var(--nexus-sidebar-width) !important;
+}
+html.nexus-sidebar-active #chips-wrapper.ytd-feed-filter-chip-bar-renderer {
+  width: calc(100% - var(--nexus-sidebar-width)) !important;
+  left: var(--nexus-sidebar-width) !important;
+}
+html.nexus-sidebar-active #masthead-container.ytd-app {
+  width: calc(100% - var(--nexus-sidebar-width)) !important;
+  left: var(--nexus-sidebar-width) !important;
+}
+
+/* The sidebar bar itself */
+#nexus-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--nexus-sidebar-width);
+  height: 100vh;
+  background: var(--nexus-sidebar-bg);
+  border-right: 1px solid var(--nexus-sidebar-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  z-index: 2147483646;
+  font-family: 'Segoe UI', 'Inter', sans-serif;
+  box-sizing: border-box;
+  transition: opacity 0.2s;
+}
+
+/* Top section (logo) */
+#nexus-sidebar .nexus-sb-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--nexus-accent), #ff5588);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: white;
+  margin-bottom: 12px;
+  cursor: default;
+  flex-shrink: 0;
+}
+
+/* Divider */
+#nexus-sidebar .nexus-sb-divider {
+  width: 24px;
+  height: 1px;
+  background: var(--nexus-sidebar-border);
+  margin: 6px 0;
+  flex-shrink: 0;
+}
+
+/* Icon buttons */
+#nexus-sidebar .nexus-sb-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--nexus-icon-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+  margin: 2px 0;
+  flex-shrink: 0;
+  position: relative;
+}
+
+#nexus-sidebar .nexus-sb-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--nexus-icon-hover);
+  transform: scale(1.05);
+}
+
+#nexus-sidebar .nexus-sb-btn.active {
+  background: rgba(255, 0, 85, 0.15);
+  color: var(--nexus-accent);
+}
+
+/* Tooltip */
+#nexus-sidebar .nexus-sb-btn::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: #1a1d24;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  border: 1px solid rgba(255,255,255,0.1);
+  z-index: 2147483647;
+}
+
+#nexus-sidebar .nexus-sb-btn:hover::after {
+  opacity: 1;
+}
+
+/* Spacer to push bottom icons down */
+#nexus-sidebar .nexus-sb-spacer {
+  flex: 1;
+}
+
+/* ============================================
+   Slide-out Panel (iframe container)
+   ============================================ */
+
+#nexus-sidebar-panel {
+  position: fixed;
+  top: 0;
+  left: var(--nexus-sidebar-width);
+  width: 0;
+  height: 100vh;
+  background: var(--nexus-sidebar-bg);
+  border-right: 1px solid var(--nexus-sidebar-border);
+  z-index: 2147483645;
+  overflow: hidden;
+  transition: width 0.25s ease;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+}
+
+#nexus-sidebar-panel.open {
+  width: var(--nexus-panel-width);
+}
+
+#nexus-sidebar-panel iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #000;
+}
+
+/* When panel is open, push the page further */
+html.nexus-panel-open {
+  margin-left: calc(var(--nexus-sidebar-width) + var(--nexus-panel-width)) !important;
+  width: calc(100% - (var(--nexus-sidebar-width) + var(--nexus-panel-width))) !important;
+}
+
+/* ============================================
+   Prevent sidebar inside narrow popup windows
+   ============================================ */
+@media (max-width: 600px) {
+  #nexus-sidebar, #nexus-sidebar-panel {
+    display: none !important;
+  }
+  html.nexus-sidebar-active {
+    margin-left: 0 !important;
+  }
+}
+
+/* ============================================
+   Site-specific Fixes for Overlapping
+   These sites use position: fixed which ignores html margin
+   ============================================ */
+
+/* YouTube */
+html.nexus-sidebar-active ytd-masthead#masthead,
+html.nexus-sidebar-active #masthead-container,
+html.nexus-sidebar-active #guide-inner-content,
+html.nexus-sidebar-active ytd-mini-guide-renderer,
+html.nexus-sidebar-active #guide {
+  left: var(--nexus-sidebar-width) !important;
+}
+
+html.nexus-sidebar-active #masthead-container.ytd-app {
+  left: var(--nexus-sidebar-width) !important;
+  width: calc(100% - var(--nexus-sidebar-width)) !important;
+}
+
+html.nexus-sidebar-active ytd-page-manager {
+  transform: translateX(var(--nexus-sidebar-width)) !important;
+  width: calc(100% - var(--nexus-sidebar-width)) !important;
+}
+
+/* Twitch */
+html.nexus-sidebar-active .top-nav,
+html.nexus-sidebar-active .side-nav {
+  left: var(--nexus-sidebar-width) !important;
+}
+
+/* Roblox */
+html.nexus-sidebar-active #navigation,
+html.nexus-sidebar-active .rbx-header,
+html.nexus-sidebar-active #header,
+html.nexus-sidebar-active .rbx-left-col,
+html.nexus-sidebar-active #left-navigation-container {
+  left: var(--nexus-sidebar-width) !important;
+  transform: translateX(var(--nexus-sidebar-width)) !important;
+}
